@@ -1,19 +1,15 @@
-import { Modal, useMantineTheme } from '@mantine/core';
+import { Modal } from '@mantine/core';
 import PostShare from "../PostShare/PostShare.jsx";
 
 function ShareModal({ modalOpened, setModalOpened }) {
-    const theme = useMantineTheme();
-
     return (
         <Modal
-            overlayColor={theme.colorScheme === 'dark' ? theme.colors.dark[9] : theme.colors.gray[2]}
-            overlayOpacity={0.55}
-            overlayBlur={3}
-            size='55%'
+            overlayProps={{ opacity: 0.55, blur: 3 }}
+            size="55%"
             opened={modalOpened}
             onClose={() => setModalOpened(false)}
         >
-        <PostShare/>
+            <PostShare />
         </Modal>
     );
 }

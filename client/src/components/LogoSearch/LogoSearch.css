@@ -2,8 +2,10 @@
   display: flex;
   gap: 0.75rem;
   justify-content: center;
+  align-items: center;
 }
 
+.LogoSearch > a > img,
 .LogoSearch > img {
   height: 3em;
   border-radius: 50%;
@@ -15,13 +17,13 @@
   border-radius: 10px;
   padding: 5px;
   height: 2em;
-  gap: .2rem;
+  gap: 0.2rem;
 }
 
 .Search > input {
   background-color: var(--inputBackgroundColor);
   backdrop-filter: var(--inputBackdropFilter);
-  font-family: "Raleway" sans-serif;
+  font-family: "Raleway", sans-serif;
   font-weight: 500;
   border: none;
   outline: none;
@@ -30,9 +32,9 @@
   color: white;
 }
 
-.Search>input::placeholder {
-  color: white;
-  font-family: "Raleway";
+.Search > input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+  font-family: "Raleway", sans-serif;
 }
 
 .s-icon {
@@ -43,4 +45,25 @@
   border-radius: 5px;
   padding: 4px;
   color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.exploreNavBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--buttonBg);
+  color: white;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.exploreNavBtn:hover {
+  opacity: 0.85;
 }

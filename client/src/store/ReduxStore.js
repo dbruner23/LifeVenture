@@ -1,9 +1,4 @@
-import {
-    legacy_createStore as createStore,
-    applyMiddleware,
-    compose,
-} from "redux";
-import thunk from "redux-thunk";
+import { configureStore } from "@reduxjs/toolkit";
 import { reducers } from "../reducers";
 
 function saveToLocalStorage(store) {
@@ -26,10 +21,12 @@ function loadFromLocalStorage() {
     }
 }
 
-const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 const persistedState = loadFromLocalStorage();
 
-const store = createStore(reducers, persistedState, composeEnhancers(applyMiddleware(thunk)));
+const store = configureStore({
+    reducer: reducers,
+    preloadedState: persistedState,
+});
 
 store.subscribe(() => saveToLocalStorage(store.getState()));
 

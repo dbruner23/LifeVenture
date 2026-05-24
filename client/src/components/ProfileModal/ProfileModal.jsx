@@ -1,72 +1,65 @@
-import { Modal, useMantineTheme } from '@mantine/core';
+import { Modal } from '@mantine/core';
 import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { useState } from 'react';
-import { uploadS3 } from '../../actions/uploadAction.js'
-import { updateUser } from '../../actions/userAction.js'
+import { uploadToS3 } from '../../actions/uploadAction.js';
+import { updateUser } from '../../actions/userAction.js';
 
-function ProfileModal({modalOpened, setModalOpened, data}) {
-    const theme = useMantineTheme();
+function ProfileModal({ modalOpened, setModalOpened, data }) {
     const { password, ...other } = data;
     const [formData, setFormData] = useState(other);
-    const [profileImage, setProfileImage] = useState(null)
-    const [coverImage, setCoverImage] = useState(null)
-    const dispatch = useDispatch()
-    const params = useParams()
-    const { user } = useSelector((state) => state.authReducer.authData)
-    
+    const [profileImage, setProfileImage] = useState(null);
+    const [coverImage, setCoverImage] = useState(null);
+    const dispatch = useDispatch();
+    const params = useParams();
+    const { user } = useSelector((state) => state.authReducer.authData);
+
     const handleChange = (e) => {
-        setFormData({...formData, [e.target.name]: e.target.value})
-    }
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
 
     const onImageChange = (e) => {
         if (e.target.files && e.target.files[0]) {
-            let img = e.target.files[0];
-            e.target.name === "profileImage" ?
-                setProfileImage(img) :
-                setCoverImage(img);
+            const img = e.target.files[0];
+            e.target.name === "profileImage"
+                ? setProfileImage(img)
+                : setCoverImage(img);
         }
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        let UserData = formData;
+        let UserData = { ...formData };
+
         if (profileImage) {
-            // const data = new FormData();
-            const fileName = user._id + Date.now() + profileImage.name;
-            // data.append("name", fileName);
-            // data.append("file", profileImage);
+            const fileName = `${user._id}_${Date.now()}_profile_${profileImage.name}`;
             UserData.profilePicture = fileName;
             try {
-                await uploadS3(profileImage, fileName);
+                await uploadToS3(profileImage, fileName);
             } catch (error) {
                 console.log(error);
             }
         }
         if (coverImage) {
-            // const data = new FormData();
-            const fileName = user._id + Date.now() + coverImage.name;
-            // data.append("name", fileName);
-            // data.append("file", coverImage);
+            const fileName = `${user._id}_${Date.now()}_cover_${coverImage.name}`;
             UserData.coverPicture = fileName;
             try {
-                await uploadS3(coverImage, fileName);
+                await uploadToS3(coverImage, fileName);
             } catch (error) {
                 console.log(error);
             }
         }
+
         dispatch(updateUser(params.id, UserData));
         setModalOpened(false);
-    }
+    };
 
     return (
         <Modal
-            overlayColor={theme.colorScheme === 'dark' ? theme.colors.dark[9] : theme.colors.gray[2]}
-            overlayOpacity={0.55}
-            overlayBlur={3}
-            size='55%'
+            overlayProps={{ opacity: 0.55, blur: 3 }}
+            size="55%"
             opened={modalOpened}
-            onClose={()=>setModalOpened(false)}
+            onClose={() => setModalOpened(false)}
         >
             <form className="infoForm">
                 <h3>Your info</h3>
@@ -78,7 +71,7 @@ function ProfileModal({modalOpened, setModalOpened, data}) {
                         name="firstname"
                         placeholder="First Name"
                         onChange={handleChange}
-                        value= {formData.firstname}
+                        value={formData.firstname || ""}
                     />
                     <input
                         type="text"
@@ -86,7 +79,7 @@ function ProfileModal({modalOpened, setModalOpened, data}) {
                         name="lastname"
                         placeholder="Last Name"
                         onChange={handleChange}
-                        value={formData.lastname}
+                        value={formData.lastname || ""}
                     />
                 </div>
                 <div>
@@ -96,7 +89,7 @@ function ProfileModal({modalOpened, setModalOpened, data}) {
                         name="livesin"
                         placeholder="City"
                         onChange={handleChange}
-                        value={formData.livesin}
+                        value={formData.livesin || ""}
                     />
                     <input
                         type="text"
@@ -104,7 +97,7 @@ function ProfileModal({modalOpened, setModalOpened, data}) {
                         name="country"
                         placeholder="Country"
                         onChange={handleChange}
-                        value={formData.country}
+                        value={formData.country || ""}
                     />
                 </div>
                 <div>
@@ -114,7 +107,7 @@ function ProfileModal({modalOpened, setModalOpened, data}) {
                         name="favActivities"
                         placeholder="Favourite activities"
                         onChange={handleChange}
-                        value={formData.favActivities}
+                        value={formData.favActivities || ""}
                     />
                     <input
                         type="text"
@@ -122,17 +115,16 @@ function ProfileModal({modalOpened, setModalOpened, data}) {
                         name="favAdventurers"
                         placeholder="Favourite adventurers"
                         onChange={handleChange}
-                        value={formData.favAdventurers}
+                        value={formData.favAdventurers || ""}
                     />
                 </div>
                 <div>
                     Profile Image
-                    <input type="file" name="profileImage" onChange={onImageChange}/>
+                    <input type="file" name="profileImage" onChange={onImageChange} accept="image/*" />
                     Cover Image
-                    <input type="file" name="coverImage" onChange={onImageChange}/>
+                    <input type="file" name="coverImage" onChange={onImageChange} accept="image/*" />
                 </div>
                 <button className="button infoButton" onClick={handleSubmit}>Update</button>
-                
             </form>
         </Modal>
     );
