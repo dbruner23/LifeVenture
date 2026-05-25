@@ -1,75 +1,169 @@
 .PostShare {
-  display: flex;
-  gap: 1rem;
-  background-color: var(--cardColor);
-  padding: 1rem;
-  border-radius: 1rem;
+    display: flex;
+    gap: 1rem;
+    background-color: var(--cardColor);
+    padding: 1rem;
+    border-radius: 1rem;
 }
 
-.PostShare > img {
-  border-radius: 50%;
-  width: 3rem;
-  height: 3rem;
-  object-fit: cover;
+.ps-avatar {
+    border-radius: 50%;
+    width: 3rem;
+    height: 3rem;
+    object-fit: cover;
+    flex-shrink: 0;
 }
 
-.PostShare > div {
-  display: flex;
-  flex-direction: column;
-  width: 90%;
-  gap: 1rem;
+.ps-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.6rem;
 }
 
-.PostShare > div > input {
-  background-color: var(--inputColor);
-  border-radius: 10px;
-  padding: 10px;
-  font-size: 17px;
-  border: none;
-  outline: none;
+.ps-title-input {
+    background-color: var(--inputColor);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    outline: none;
+    width: 100%;
 }
 
+.ps-desc-input {
+    background-color: var(--inputColor);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    font-family: inherit;
+    width: 100%;
+    min-height: 70px;
+}
+
+/* Location panel */
+.ps-location-area {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background: var(--inputColor);
+    border-radius: 10px;
+    padding: 0.75rem;
+}
+
+.ps-location-inputs {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.ps-location-inputs input {
+    flex: 1;
+    background: transparent;
+    border: 1px solid var(--hrColor);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+    outline: none;
+}
+
+.ps-loc-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.ps-loc-gps {
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+}
+
+.ps-location-tag {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--green, #3cb371);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.ps-location-tag svg {
+    color: var(--green, #3cb371);
+    flex-shrink: 0;
+}
+
+.ps-clear-loc {
+    cursor: pointer;
+    margin-left: auto;
+    color: var(--gray);
+}
+
+/* Image previews */
+.ps-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.5rem;
+}
+
+.ps-preview-item {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 1;
+}
+
+.ps-preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ps-remove-img {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    padding: 2px;
+    color: white;
+    z-index: 1;
+}
+
+/* Bottom options bar */
 .postOptions {
-  display: flex;
-  justify-content: space-around;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
 }
 
 .option {
-  padding: 5px;
-  padding-left: 10px;
-  padding-right: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
 }
 
 .option:hover {
-  cursor: pointer;
+    background: var(--inputColor);
+}
+
+.option-active {
+    background: rgba(60, 179, 113, 0.1);
 }
 
 .ps-button {
-  padding: 5px;
-  padding-left: 20px;
-  padding-right: 20px;
-  font-size: 12px;
-}
-
-.previewImage {
-  position: relative;
-}
-
-.previewImage > svg {
-  position: absolute;
-  right: 1rem;
-  top: 0.5rem;
-  cursor: pointer;
-  color: var(--gray);
-}
-
-.previewImage > img {
-  width: 100%;
-  max-height: 20rem;
-  object-fit: scale-down;
-  border-radius: 0.5rem;
+    margin-left: auto;
+    padding: 6px 20px;
+    font-size: 13px;
 }

@@ -20,7 +20,7 @@ export const registerUser = async (req, res) => {
 
         const token = jwt.sign({
             username: user.username, id: user._id
-        }, process.env.JWT_KEY, { expiresIn: '1hr' })
+        }, process.env.JWT_KEY, { expiresIn: '7d' })
         res.status(200).json({ user, token });
     } catch (error) {
         res.status(500).json({ message: error.message })
@@ -31,10 +31,10 @@ export const registerUser = async (req, res) => {
 
 export const loginUser = async (req, res) => {
     const { username, password } = req.body
-    
+
     try {
         const user = await UserModel.findOne({ username: username })
-        
+
         if (user) {
             const validity = await bcrypt.compare(password, user.password)
 
@@ -43,7 +43,7 @@ export const loginUser = async (req, res) => {
             } else {
                 const token = jwt.sign({
                     username: user.username, id: user._id
-                }, process.env.JWT_KEY, { expiresIn: '1hr' })
+                }, process.env.JWT_KEY, { expiresIn: '7d' })
                 res.status(200).json({ user, token });
             }
         } else {

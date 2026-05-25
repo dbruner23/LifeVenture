@@ -1,44 +1,29 @@
-import * as UploadApi from '../api/UploadRequest.js'
-import S3 from 'react-aws-s3'
+import * as UploadApi from "../api/UploadRequest.js";
 
+// Upload a single image to the server (server handles S3 or local storage)
+// Returns the file key/path on success
+export const uploadImageToServer = async (file) => {
+    const formData = new FormData();
+    formData.append("file", file);
+    const { data } = await UploadApi.uploadImage(formData);
+    return data.key;
+};
 
+// Upload multiple images, returns array of keys
+export const uploadImagesToServer = async (files) => {
+    const formData = new FormData();
+    files.forEach((f) => formData.append("files", f));
+    const { data } = await UploadApi.uploadMultipleImages(formData);
+    return data.files.map((f) => f.key);
+};
 
-export const uploadS3 = async (file, name) => {
-    const config = {
-        bucketName: process.env.REACT_APP_BUCKET_NAME,
-        region: process.env.REACT_APP_BUCKET_REGION,
-        accessKeyId: process.env.REACT_APP_BUCKET_ACCESS,
-        secretAccessKey: process.env.REACT_APP_BUCKET_SECRET,
-    }    
-
-    const ReactS3Client = new S3(config);
-
-    const newFileName = name;
-    // the name of the file uploaded is used to upload it to S3
-    await ReactS3Client
-        .uploadFile(file, newFileName)
-        .then(data => console.log(data.location))
-        .catch(err => console.error(err))
-}
-
-
-export const uploadImage = (data) => async (dispatch) => {
-    
+export const uploadPost = (data) => async (dispatch) => {
+    dispatch({ type: "UPLOAD_START" });
     try {
-        await UploadApi.uploadImage(data)
+        const newPost = await UploadApi.uploadPost(data);
+        dispatch({ type: "UPLOAD_SUCCESS", data: newPost.data });
     } catch (error) {
-        console.log(error)
+        console.log(error);
+        dispatch({ type: "UPLOAD_FAIL" });
     }
-}
-
-export const uploadPost = (data) => async(dispatch) => {
-    dispatch({type: "UPLOAD_START"})
-
-    try {
-        const newPost = await UploadApi.uploadPost(data)
-        dispatch({type: "UPLOAD_SUCCESS", data: newPost.data})
-    } catch (error) {
-        console.log(error)
-        dispatch({type: "UPLOAD_FAIL"})
-    }
-}
+};

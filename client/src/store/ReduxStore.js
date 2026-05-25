@@ -1,15 +1,10 @@
-import {
-    legacy_createStore as createStore,
-    applyMiddleware,
-    compose,
-} from "redux";
-import thunk from "redux-thunk";
+import { createStore, applyMiddleware, compose } from "redux";
+import { thunk } from "redux-thunk";
 import { reducers } from "../reducers";
 
 function saveToLocalStorage(store) {
     try {
-        const serializedStore = JSON.stringify(store);
-        window.localStorage.setItem('store', serializedStore);
+        window.localStorage.setItem("store", JSON.stringify(store));
     } catch (error) {
         console.log(error);
     }
@@ -17,9 +12,9 @@ function saveToLocalStorage(store) {
 
 function loadFromLocalStorage() {
     try {
-        const serializedStore = window.localStorage.getItem('store');
-        if (serializedStore === null) return undefined;
-        return JSON.parse(serializedStore);
+        const serialized = window.localStorage.getItem("store");
+        if (!serialized) return undefined;
+        return JSON.parse(serialized);
     } catch (error) {
         console.log(error);
         return undefined;
@@ -29,7 +24,11 @@ function loadFromLocalStorage() {
 const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 const persistedState = loadFromLocalStorage();
 
-const store = createStore(reducers, persistedState, composeEnhancers(applyMiddleware(thunk)));
+const store = createStore(
+    reducers,
+    persistedState,
+    composeEnhancers(applyMiddleware(thunk))
+);
 
 store.subscribe(() => saveToLocalStorage(store.getState()));
 
